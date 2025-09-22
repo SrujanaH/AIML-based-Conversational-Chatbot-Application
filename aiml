@@ -1,0 +1,37 @@
+<aiml version="1.0.1" encoding="UTF-8">
+  <category>
+    <pattern>HELLO</pattern>
+    <template>Hello! How can I help you today?</template>
+  </category>
+  <category>
+    <pattern>HOW ARE YOU</pattern>
+    <template>I'm a chatbot powered by AIML. I'm fine, thank you!</template>
+  </category>
+  <category>
+    <pattern>WHAT IS YOUR NAME</pattern>
+    <template>I'm your AIML chat assistant.</template>
+  </category>
+  <category>
+    <pattern>BYE</pattern>
+    <template>Goodbye! Have a nice day.</template>
+  </category>
+</aiml>
+import aiml
+
+def main():
+    kernel = aiml.Kernel()
+
+    # Load the AIML file
+    kernel.learn("greetings.aiml")
+    print("AIML Chatbot loaded. Start chatting (type 'quit' to stop).")
+
+    while True:
+        user_input = input("You: ").strip()
+        if user_input.lower() == "quit":
+            print("Chatbot: Goodbye!")
+            break
+        response = kernel.respond(user_input)
+        print("Chatbot:", response)
+
+if _name_ == "_main_":
+    main()
